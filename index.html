@@ -37,330 +37,92 @@
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
   }
-
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.5;
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.5;
   }
-
-  .app {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
-  }
-
-  /* Hero Header */
+  .app { max-width: 960px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
   .hero {
     background: linear-gradient(135deg, var(--accent) 0%, #F08A4B 100%);
-    color: #fff;
-    border-radius: 22px;
-    padding: 22px 20px 18px;
-    box-shadow: 0 10px 24px rgba(232, 93, 63, 0.22);
-    margin-bottom: 14px;
-    position: relative;
-    overflow: hidden;
+    color: #fff; border-radius: 22px; padding: 22px 20px 18px;
+    box-shadow: 0 10px 24px rgba(232, 93, 63, 0.22); margin-bottom: 14px;
+    position: relative; overflow: hidden;
   }
   .hero::after {
-    content: "";
-    position: absolute;
-    right: -24px;
-    top: -24px;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
-    pointer-events: none;
+    content: ""; position: absolute; right: -24px; top: -24px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12); pointer-events: none;
   }
   .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+    background: rgba(255, 255, 255, 0.2); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
   }
-  .hero h1 {
-    margin: 0 0 6px;
-    font-family: Jua, Pretendard, sans-serif;
-    font-size: 26px;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-  }
-  .hero-sub {
-    margin: 0;
-    font-size: 13px;
-    opacity: 0.92;
-  }
-  .hero-stats {
-    display: flex;
-    gap: 10px;
-    margin-top: 14px;
-    flex-wrap: wrap;
-  }
+  .hero h1 { margin: 0 0 6px; font-family: Jua, Pretendard, sans-serif; font-size: 26px; font-weight: 400; letter-spacing: -0.02em; }
+  .hero-sub { margin: 0; font-size: 13px; opacity: 0.92; }
+  .hero-stats { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
   .stat-pill {
-    background: rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(4px);
-    border-radius: 12px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 600;
+    background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(4px);
+    border-radius: 12px; padding: 6px 12px; font-size: 12px; font-weight: 600;
   }
-
-  /* Controls */
-  .controls {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--bg);
-    padding: 8px 0 10px;
-    margin-bottom: 6px;
-  }
-  .search-wrap {
-    position: relative;
-    margin-bottom: 10px;
-  }
+  .controls { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 8px 0 10px; margin-bottom: 6px; }
+  .search-wrap { position: relative; margin-bottom: 10px; }
   .search-input {
-    width: 100%;
-    padding: 11px 14px 11px 38px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-    box-shadow: var(--shadow);
+    width: 100%; padding: 11px 14px 11px 38px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-size: 14px; font-family: inherit; outline: none; box-shadow: var(--shadow);
   }
   .search-input:focus { border-color: var(--accent); }
-  .search-icon {
-    position: absolute;
-    left: 13px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--ink-muted);
-    font-size: 15px;
-    pointer-events: none;
-  }
-
-  .pills-row {
-    display: flex;
-    gap: 7px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-    min-width: 0;
-  }
+  .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); font-size: 15px; pointer-events: none; }
+  .pills-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; min-width: 0; }
   .pills-row::-webkit-scrollbar { display: none; }
-
-  .fav-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 6px;
-  }
-
+  .fav-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
   .pill {
-    flex: 0 0 auto;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink-muted);
-    border-radius: 999px;
-    padding: 7px 13px;
-    font-size: 13px;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+    flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
+    border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 5px;
   }
-  .pill.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .pill.toggle-fav {
-    border-color: var(--border);
-  }
-  .pill.toggle-fav.active {
-    background: var(--heart);
-    border-color: var(--heart);
-    color: #fff;
-  }
-  .pill .cnt {
-    font-size: 11px;
-    opacity: 0.85;
-  }
-
-  /* Section & Grid */
-  .region-section {
-    margin-top: 18px;
-  }
-  .region-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin: 0 2px 10px;
-  }
-  .region-title {
-    margin: 0;
-    font-family: Jua, Pretendard, sans-serif;
-    font-size: 19px;
-    font-weight: 400;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .region-count {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink-muted);
-  }
-
-  .cards-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 11px;
-  }
-  @media (min-width: 680px) {
-    .cards-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
+  .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pill.toggle-fav.active { background: var(--heart); border-color: var(--heart); color: #fff; }
+  .pill .cnt { font-size: 11px; opacity: 0.85; }
+  .region-section { margin-top: 18px; }
+  .region-header { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .region-title { margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 19px; font-weight: 400; display: flex; align-items: center; gap: 6px; }
+  .region-count { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+  .cards-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+  @media (min-width: 680px) { .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 15px 15px 13px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    min-width: 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 15px 15px 13px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 9px; min-width: 0;
   }
-  .card.is-fav {
-    border-color: var(--heart);
-  }
-
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .card-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 5px;
-  }
-  .tag {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 7px;
-    background: var(--surface-2);
-    color: var(--ink-muted);
-  }
-  .tag.cat {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  .tag.area {
-    background: var(--surface-2);
-    color: var(--ink);
-  }
-
+  .card.is-fav { border-color: var(--heart); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--surface-2); color: var(--ink-muted); }
+  .tag.cat { background: var(--accent-soft); color: var(--accent); }
+  .tag.area { background: var(--surface-2); color: var(--ink); }
   .btn-heart-top {
-    flex: 0 0 auto;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    font-size: 18px;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface-2); font-size: 18px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
   }
-  .btn-heart-top:active {
-    transform: scale(0.9);
-  }
-  .card.is-fav .btn-heart-top {
-    background: var(--heart-soft);
-    border-color: var(--heart);
-  }
-
-  .card-title {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    word-break: keep-all;
-  }
-  .card-addr {
-    margin: 2px 0 0;
-    font-size: 12.5px;
-    color: var(--ink-muted);
-  }
-
+  .btn-heart-top:active { transform: scale(0.9); }
+  .card.is-fav .btn-heart-top { background: var(--heart-soft); border-color: var(--heart); }
+  .card-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; word-break: keep-all; }
+  .card-addr { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-muted); }
   .comment-box {
-    background: var(--quote-bg);
-    border-left: 3.5px solid var(--quote-border);
-    border-radius: 10px;
-    padding: 9px 11px;
-    font-size: 13.5px;
-    line-height: 1.5;
+    background: var(--quote-bg); border-left: 3.5px solid var(--quote-border);
+    border-radius: 10px; padding: 9px 11px; font-size: 13.5px; line-height: 1.5;
   }
-  .comment-label {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--quote-border);
-    margin-bottom: 2px;
-  }
-
-  .card-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 4px;
-  }
-
+  .comment-label { display: block; font-size: 11px; font-weight: 700; color: var(--quote-border); margin-bottom: 2px; }
+  .card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: auto; padding-top: 4px; }
   .btn-map {
-    text-decoration: none;
-    background: var(--ink);
-    color: var(--surface);
-    border-radius: 10px;
-    padding: 7px 13px;
-    font-size: 12.5px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+    text-decoration: none; background: var(--ink); color: var(--surface); border-radius: 10px;
+    padding: 7px 13px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
   }
-
-  .empty-state {
-    text-align: center;
-    padding: 44px 16px;
-    color: var(--ink-muted);
-    font-size: 14px;
-  }
+  .empty-state { text-align: center; padding: 44px 16px; color: var(--ink-muted); font-size: 14px; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -370,7 +132,7 @@
     <h1>박춘만 맛집리스트</h1>
     <p class="hero-sub">지역별로 정리한 춘만 픽 맛집 수첩 · 2026.12.10 기준</p>
     <div class="hero-stats">
-      <div class="stat-pill" id="stat-total">총 26곳</div>
+      <div class="stat-pill">총 26곳</div>
       <div class="stat-pill" id="stat-fav">❤️ 찜한 곳 0곳</div>
     </div>
   </header>
@@ -380,193 +142,592 @@
       <span class="search-icon">🔍</span>
       <input type="search" id="search" class="search-input" placeholder="가게 이름, 동네, 메뉴(탕수육·치킨 등) 검색">
     </div>
-    <div class="pills-row" id="region-pills"></div>
+    <div class="pills-row" id="region-pills">
+      <button type="button" class="pill active" data-r="전체">전체 <span class="cnt">26</span></button>
+      <button type="button" class="pill" data-r="송파구">📍 서울 송파 <span class="cnt">14</span></button>
+      <button type="button" class="pill" data-r="중구·용산구">📍 중구·용산 <span class="cnt">7</span></button>
+      <button type="button" class="pill" data-r="강동구">📍 서울 강동 <span class="cnt">2</span></button>
+      <button type="button" class="pill" data-r="성동구">📍 서울 성수 <span class="cnt">2</span></button>
+      <button type="button" class="pill" data-r="후쿠오카">✈️ 후쿠오카 <span class="cnt">1</span></button>
+    </div>
     <div class="fav-row">
-      <button class="pill toggle-fav" id="btn-only-fav">❤️ 찜한 곳만 보기 <span class="cnt" id="fav-cnt">0</span></button>
+      <button type="button" class="pill toggle-fav" id="btn-only-fav">❤️ 찜한 곳만 보기 <span class="cnt" id="fav-cnt">0</span></button>
     </div>
   </div>
 
-  <main id="content"></main>
+  <main id="content">
+    
+    <section class="region-section" data-region="송파구">
+      <div class="region-header">
+        <h2 class="region-title">📍 서울 송파</h2>
+        <span class="region-count" data-region-count="송파구">14곳</span>
+      </div>
+      <div class="cards-grid">
+        <article class="card" data-id="songpa-1" data-region="송파구" data-search="원조명성곱창 방이동 송파구 곱창 서울 송파구 백제고분로48길 8 1층 1인분이나 2인분이나 양 똑같음. 1인분 시킬것">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">곱창</span>
+                <span class="tag area">방이동</span>
+              </div>
+              <h3 class="card-title">원조명성곱창</h3>
+              <p class="card-addr">서울 송파구 백제고분로48길 8 1층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-1" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>1인분이나 2인분이나 양 똑같음. 1인분 시킬것</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/xa5jCfMp">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-2" data-region="송파구" data-search="장우족발 방이동 송파구 족발 서울 송파구 위례성대로6길 50 족발 1인분 15000원 시장인심이라 양도 많다">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">족발</span>
+                <span class="tag area">방이동</span>
+              </div>
+              <h3 class="card-title">장우족발</h3>
+              <p class="card-addr">서울 송파구 위례성대로6길 50</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-2" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>족발 1인분 15000원 시장인심이라 양도 많다</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/53leYqin">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-3" data-region="송파구" data-search="아리꿀꿀 찹쌀꽈배기 송파동 송파구 간식 서울 송파구 가락로 245 1층 찹쌀과배기 하나에 500원 초등학교때 가격. 게살고로케가 진짜 맛있다.">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">간식</span>
+                <span class="tag area">송파동</span>
+              </div>
+              <h3 class="card-title">아리꿀꿀 찹쌀꽈배기</h3>
+              <p class="card-addr">서울 송파구 가락로 245 1층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-3" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>찹쌀과배기 하나에 500원 초등학교때 가격. 게살고로케가 진짜 맛있다.</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/5wWIMome">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-4" data-region="송파구" data-search="경몽루 제타플렉스 잠실점 잠실 송파구 중식 서울 송파구 올림픽로 240 롯데마트 6층 마파두부맛집. 개인적으로 면 추천(밥도 맛있긴한데 면추천)">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">중식</span>
+                <span class="tag area">잠실</span>
+              </div>
+              <h3 class="card-title">경몽루 제타플렉스 잠실점</h3>
+              <p class="card-addr">서울 송파구 올림픽로 240 롯데마트 6층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-4" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>마파두부맛집. 개인적으로 면 추천(밥도 맛있긴한데 면추천)</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/FaOAxO5C">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-5" data-region="송파구" data-search="현대타워식당상가 (본스치킨) 잠실 송파구 치킨 서울 송파구 올림픽로 293-19 현대타워식당가 본스치킨 금토일 쉬는집. (근데 사람은 바글바글)">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">치킨</span>
+                <span class="tag area">잠실</span>
+              </div>
+              <h3 class="card-title">현대타워식당상가 (본스치킨)</h3>
+              <p class="card-addr">서울 송파구 올림픽로 293-19</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-5" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>현대타워식당가 본스치킨 금토일 쉬는집. (근데 사람은 바글바글)</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/GTn3Kpdx">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-6" data-region="송파구" data-search="새벽집 신천·잠실 송파구 한식 서울 송파구 올림픽로35길 124 장미종합a상가 매일 직접만드는 순두부로 만든 찌개">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">한식</span>
+                <span class="tag area">신천·잠실</span>
+              </div>
+              <h3 class="card-title">새벽집</h3>
+              <p class="card-addr">서울 송파구 올림픽로35길 124 장미종합A상가</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-6" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>매일 직접만드는 순두부로 만든 찌개</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/GZZuJ3PD">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-7" data-region="송파구" data-search="바이완 잠실본점 잠실새내 송파구 중식 서울 송파구 백제고분로7길 58 202호 탕수육이 맛있고 탕수육이 맛있음. 식사도 맛있는데 탕수육이 맛있음. 요리로 탕수육시키고 식사로 탕수육 시켜드세요.">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">중식</span>
+                <span class="tag area">잠실새내</span>
+              </div>
+              <h3 class="card-title">바이완 잠실본점</h3>
+              <p class="card-addr">서울 송파구 백제고분로7길 58 202호</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-7" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>탕수육이 맛있고 탕수육이 맛있음. 식사도 맛있는데 탕수육이 맛있음. 요리로 탕수육시키고 식사로 탕수육 시켜드세요.</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/FzSZjSqV">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-8" data-region="송파구" data-search="화담 잠실새내 송파구 고기 서울 송파구 올림픽로8길 12 삼겹살 1인분 9000원. 지갑지킴이">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">고기</span>
+                <span class="tag area">잠실새내</span>
+              </div>
+              <h3 class="card-title">화담</h3>
+              <p class="card-addr">서울 송파구 올림픽로8길 12</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-8" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>삼겹살 1인분 9000원. 지갑지킴이</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/xyTGNVyw">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-9" data-region="송파구" data-search="마루함바그 가락동 송파구 양식 서울 송파구 송이로17길 58-24 1층 인생에서 먹은 함박중 제일맛있는곳 맛대비 소문이 안나서 사람이 별로 없음. 가라아게도 정말맛있다">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">양식</span>
+                <span class="tag area">가락동</span>
+              </div>
+              <h3 class="card-title">마루함바그</h3>
+              <p class="card-addr">서울 송파구 송이로17길 58-24 1층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-9" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>인생에서 먹은 함박중 제일맛있는곳 맛대비 소문이 안나서 사람이 별로 없음. 가라아게도 정말맛있다</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/G386TUym">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-10" data-region="송파구" data-search="백화원 삼전·석촌 송파구 중식 서울 송파구 석촌호수로 134 1층 115호 맛도 좋고 가격은 더좋은 노포 중국집. 학원가라 그런지 싸게파신다. 간짜장이 8000원">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">중식</span>
+                <span class="tag area">삼전·석촌</span>
+              </div>
+              <h3 class="card-title">백화원</h3>
+              <p class="card-addr">서울 송파구 석촌호수로 134 1층 115호</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-10" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>맛도 좋고 가격은 더좋은 노포 중국집. 학원가라 그런지 싸게파신다. 간짜장이 8000원</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/5YSdh7Ep">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-11" data-region="송파구" data-search="닭튜브 방이점 방이동 송파구 치킨 서울 송파구 백제고분로48길 7 1층 통닭 한마리 5000원. 후라이드치킨 12000원 양도많고 맛도 맛있다. 배달도 되는데 그럼 다른 프차치킨이랑 가격이 똑같다. 포장필수">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">치킨</span>
+                <span class="tag area">방이동</span>
+              </div>
+              <h3 class="card-title">닭튜브 방이점</h3>
+              <p class="card-addr">서울 송파구 백제고분로48길 7 1층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-11" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>통닭 한마리 5000원. 후라이드치킨 12000원 양도많고 맛도 맛있다. 배달도 되는데 그럼 다른 프차치킨이랑 가격이 똑같다. 포장필수</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/FwjmIymF">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-12" data-region="송파구" data-search="치마오 신천·잠실 송파구 중식 서울 송파구 올림픽로35길 112 장미아파트상가 b동 지하1층 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">중식</span>
+                <span class="tag area">신천·잠실</span>
+              </div>
+              <h3 class="card-title">치마오</h3>
+              <p class="card-addr">서울 송파구 올림픽로35길 112 장미아파트상가 B동 지하1층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-12" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/5Rctolcr">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-13" data-region="송파구" data-search="미스틱래빗 (현 팝 베이글) 송파·석촌 송파구 카페 서울 송파구 백제고분로 426 1층 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">카페</span>
+                <span class="tag area">송파·석촌</span>
+              </div>
+              <h3 class="card-title">미스틱래빗 (현 팝 베이글)</h3>
+              <p class="card-addr">서울 송파구 백제고분로 426 1층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-13" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/xTSaAE04">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="songpa-14" data-region="송파구" data-search="올더웨이 송리단길 송파구 양식 서울 송파구 백제고분로41길 25 101호 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">양식</span>
+                <span class="tag area">송리단길</span>
+              </div>
+              <h3 class="card-title">올더웨이</h3>
+              <p class="card-addr">서울 송파구 백제고분로41길 25 101호</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="songpa-14" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/GNWLtgvs">네이버지도 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="region-section" data-region="중구·용산구">
+      <div class="region-header">
+        <h2 class="region-title">📍 중구·용산</h2>
+        <span class="region-count" data-region-count="중구·용산구">7곳</span>
+      </div>
+      <div class="cards-grid">
+        <article class="card" data-id="seoulstation-1" data-region="중구·용산구" data-search="복성각 서울역점 서울역 중구·용산구 중식 서울 중구 통일로 10 지하1층 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">중식</span>
+                <span class="tag area">서울역</span>
+              </div>
+              <h3 class="card-title">복성각 서울역점</h3>
+              <p class="card-addr">서울 중구 통일로 10 지하1층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="seoulstation-1" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/Grmahutf">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="seoulstation-2" data-region="중구·용산구" data-search="서울리스타 회현·서울역 중구·용산구 카페 서울 중구 퇴계로 19 호텔마누 1~2층 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">카페</span>
+                <span class="tag area">회현·서울역</span>
+              </div>
+              <h3 class="card-title">서울리스타</h3>
+              <p class="card-addr">서울 중구 퇴계로 19 호텔마누 1~2층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="seoulstation-2" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/FafyiFr1">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="seoulstation-3" data-region="중구·용산구" data-search="유즈라멘 서울역본점 서울역 중구·용산구 일식 서울 중구 만리재로 217 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">일식</span>
+                <span class="tag area">서울역</span>
+              </div>
+              <h3 class="card-title">유즈라멘 서울역본점</h3>
+              <p class="card-addr">서울 중구 만리재로 217</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="seoulstation-3" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/Fmf6NdNj">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="seoulstation-4" data-region="중구·용산구" data-search="위트앤미트 서울역점 서울역 중구·용산구 샌드위치 서울 중구 세종대로 14 그랜드센트럴 로비층 106호 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">샌드위치</span>
+                <span class="tag area">서울역</span>
+              </div>
+              <h3 class="card-title">위트앤미트 서울역점</h3>
+              <p class="card-addr">서울 중구 세종대로 14 그랜드센트럴 로비층 106호</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="seoulstation-4" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/55rmLPJQ">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="seoulstation-5" data-region="중구·용산구" data-search="다옴국수집 청파·숙대 중구·용산구 한식 서울 용산구 청파로 359-4 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">한식</span>
+                <span class="tag area">청파·숙대</span>
+              </div>
+              <h3 class="card-title">다옴국수집</h3>
+              <p class="card-addr">서울 용산구 청파로 359-4</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="seoulstation-5" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/56R6UCk4">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="seoulstation-6" data-region="중구·용산구" data-search="정 숙대입구 중구·용산구 일식 서울 용산구 청파로47나길 4 2층 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">일식</span>
+                <span class="tag area">숙대입구</span>
+              </div>
+              <h3 class="card-title">정</h3>
+              <p class="card-addr">서울 용산구 청파로47나길 4 2층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="seoulstation-6" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/5z52LRP8">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="seoulstation-7" data-region="중구·용산구" data-search="구복만두 숙대·남영 중구·용산구 만두 서울 용산구 두텁바위로 7 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">만두</span>
+                <span class="tag area">숙대·남영</span>
+              </div>
+              <h3 class="card-title">구복만두</h3>
+              <p class="card-addr">서울 용산구 두텁바위로 7</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="seoulstation-7" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/5l7kuoI1">네이버지도 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="region-section" data-region="강동구">
+      <div class="region-header">
+        <h2 class="region-title">📍 서울 강동</h2>
+        <span class="region-count" data-region-count="강동구">2곳</span>
+      </div>
+      <div class="cards-grid">
+        <article class="card" data-id="gangdong-1" data-region="강동구" data-search="봉평옹심이메밀칼국수 천호·암사 강동구 칼국수 서울 강동구 올림픽로72길 25 어르신들 맛집. 나어릴적부터 할머니가 다니시던곳. 나이먹고 먹으니 오래된 이유를 알게되는곳">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">칼국수</span>
+                <span class="tag area">천호·암사</span>
+              </div>
+              <h3 class="card-title">봉평옹심이메밀칼국수</h3>
+              <p class="card-addr">서울 강동구 올림픽로72길 25</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="gangdong-1" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>어르신들 맛집. 나어릴적부터 할머니가 다니시던곳. 나이먹고 먹으니 오래된 이유를 알게되는곳</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/xBwJJxF3">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="gangdong-2" data-region="강동구" data-search="델리치오자 강동·천호 강동구 화덕피자 서울 강동구 천호대로 1106 여기서 먹은 화덕피자가 살면서 제일 맛있었다. 서울 한복판에서 이탈리아 내음 풍기는 가게. 마르게리따 작은거 하나에 13000원. 가격도 착하다.">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">화덕피자</span>
+                <span class="tag area">강동·천호</span>
+              </div>
+              <h3 class="card-title">델리치오자</h3>
+              <p class="card-addr">서울 강동구 천호대로 1106</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="gangdong-2" aria-label="찜하기">🤍</button>
+          </div>
+          <div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>여기서 먹은 화덕피자가 살면서 제일 맛있었다. 서울 한복판에서 이탈리아 내음 풍기는 가게. 마르게리따 작은거 하나에 13000원. 가격도 착하다.</div>
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/Fw7iH5hF">네이버지도 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="region-section" data-region="성동구">
+      <div class="region-header">
+        <h2 class="region-title">📍 서울 성수</h2>
+        <span class="region-count" data-region-count="성동구">2곳</span>
+      </div>
+      <div class="cards-grid">
+        <article class="card" data-id="seongdong-1" data-region="성동구" data-search="스아게 성수점 성수 성동구 카레 서울 성동구 왕십리로4길 28-2 2층 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">카레</span>
+                <span class="tag area">성수</span>
+              </div>
+              <h3 class="card-title">스아게 성수점</h3>
+              <p class="card-addr">서울 성동구 왕십리로4길 28-2 2층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="seongdong-1" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/Gsj2qa0s">네이버지도 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-id="seongdong-2" data-region="성동구" data-search="코리야 본점 성수 성동구 일식 서울 성동구 왕십리로4길 10-20 b1층 ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">일식</span>
+                <span class="tag area">성수</span>
+              </div>
+              <h3 class="card-title">코리야 본점</h3>
+              <p class="card-addr">서울 성동구 왕십리로4길 10-20 B1층</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="seongdong-2" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://naver.me/x5mGkFwc">네이버지도 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="region-section" data-region="후쿠오카">
+      <div class="region-header">
+        <h2 class="region-title">✈️ 후쿠오카</h2>
+        <span class="region-count" data-region-count="후쿠오카">1곳</span>
+      </div>
+      <div class="cards-grid">
+        <article class="card" data-id="fukuoka-1" data-region="후쿠오카" data-search="chez rémy 주오구 후쿠오카 프렌치 4 chome-9 watanabedori, chuo ward, fukuoka ">
+          <div class="card-top">
+            <div style="min-width:0;">
+              <div class="card-badges">
+                <span class="tag cat">프렌치</span>
+                <span class="tag area">주오구</span>
+              </div>
+              <h3 class="card-title">Chez Rémy</h3>
+              <p class="card-addr">4 Chome-9 Watanabedori, Chuo Ward, Fukuoka</p>
+            </div>
+            <button type="button" class="btn-heart-top" data-id="fukuoka-1" aria-label="찜하기">🤍</button>
+          </div>
+          
+          <div class="card-actions">
+            <a class="btn-map" href="https://maps.app.goo.gl/qLHJP8hsdvx5521Y8">구글지도 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <div class="empty-state" id="empty-state" hidden>조건에 맞는 맛집이 없어요 🍽️</div>
+  </main>
 </div>
 
 <script>
-const PLACES = [
-  // 서울 송파구
-  { id: "songpa-1", region: "송파구", area: "방이동", cat: "곱창", name: "원조명성곱창", addr: "서울 송파구 백제고분로48길 8 1층", comment: "1인분이나 2인분이나 양 똑같음. 1인분 시킬것", url: "https://naver.me/xa5jCfMp" },
-  { id: "songpa-2", region: "송파구", area: "방이동", cat: "족발", name: "장우족발", addr: "서울 송파구 위례성대로6길 50", comment: "족발 1인분 15000원 시장인심이라 양도 많다", url: "https://naver.me/53leYqin" },
-  { id: "songpa-3", region: "송파구", area: "송파동", cat: "간식", name: "아리꿀꿀 찹쌀꽈배기", addr: "서울 송파구 가락로 245 1층", comment: "찹쌀과배기 하나에 500원 초등학교때 가격. 게살고로케가 진짜 맛있다.", url: "https://naver.me/5wWIMome" },
-  { id: "songpa-4", region: "송파구", area: "잠실", cat: "중식", name: "경몽루 제타플렉스 잠실점", addr: "서울 송파구 올림픽로 240 롯데마트 6층", comment: "마파두부맛집. 개인적으로 면 추천(밥도 맛있긴한데 면추천)", url: "https://naver.me/FaOAxO5C" },
-  { id: "songpa-5", region: "송파구", area: "잠실", cat: "치킨", name: "현대타워식당상가 (본스치킨)", addr: "서울 송파구 올림픽로 293-19", comment: "현대타워식당가 본스치킨 금토일 쉬는집. (근데 사람은 바글바글)", url: "https://naver.me/GTn3Kpdx" },
-  { id: "songpa-6", region: "송파구", area: "신천·잠실", cat: "한식", name: "새벽집", addr: "서울 송파구 올림픽로35길 124 장미종합A상가", comment: "매일 직접만드는 순두부로 만든 찌개", url: "https://naver.me/GZZuJ3PD" },
-  { id: "songpa-7", region: "송파구", area: "잠실새내", cat: "중식", name: "바이완 잠실본점", addr: "서울 송파구 백제고분로7길 58 202호", comment: "탕수육이 맛있고 탕수육이 맛있음. 식사도 맛있는데 탕수육이 맛있음. 요리로 탕수육시키고 식사로 탕수육 시켜드세요.", url: "https://naver.me/FzSZjSqV" },
-  { id: "songpa-8", region: "송파구", area: "잠실새내", cat: "고기", name: "화담", addr: "서울 송파구 올림픽로8길 12", comment: "삼겹살 1인분 9000원. 지갑지킴이", url: "https://naver.me/xyTGNVyw" },
-  { id: "songpa-9", region: "송파구", area: "가락동", cat: "양식", name: "마루함바그", addr: "서울 송파구 송이로17길 58-24 1층", comment: "인생에서 먹은 함박중 제일맛있는곳 맛대비 소문이 안나서 사람이 별로 없음. 가라아게도 정말맛있다", url: "https://naver.me/G386TUym" },
-  { id: "songpa-10", region: "송파구", area: "삼전·석촌", cat: "중식", name: "백화원", addr: "서울 송파구 석촌호수로 134 1층 115호", comment: "맛도 좋고 가격은 더좋은 노포 중국집. 학원가라 그런지 싸게파신다. 간짜장이 8000원", url: "https://naver.me/5YSdh7Ep" },
-  { id: "songpa-11", region: "송파구", area: "방이동", cat: "치킨", name: "닭튜브 방이점", addr: "서울 송파구 백제고분로48길 7 1층", comment: "통닭 한마리 5000원. 후라이드치킨 12000원 양도많고 맛도 맛있다. 배달도 되는데 그럼 다른 프차치킨이랑 가격이 똑같다. 포장필수", url: "https://naver.me/FwjmIymF" },
-  { id: "songpa-12", region: "송파구", area: "신천·잠실", cat: "중식", name: "치마오", addr: "서울 송파구 올림픽로35길 112 장미아파트상가 B동 지하1층", comment: "", url: "https://naver.me/5Rctolcr" },
-  { id: "songpa-13", region: "송파구", area: "송파·석촌", cat: "카페", name: "미스틱래빗 (현 팝 베이글)", addr: "서울 송파구 백제고분로 426 1층", comment: "", url: "https://naver.me/xTSaAE04" },
-  { id: "songpa-14", region: "송파구", area: "송리단길", cat: "양식", name: "올더웨이", addr: "서울 송파구 백제고분로41길 25 101호", comment: "", url: "https://naver.me/GNWLtgvs" },
-
-  // 서울 중구·용산구
-  { id: "seoulstation-1", region: "중구·용산구", area: "서울역", cat: "중식", name: "복성각 서울역점", addr: "서울 중구 통일로 10 지하1층", comment: "", url: "https://naver.me/Grmahutf" },
-  { id: "seoulstation-2", region: "중구·용산구", area: "회현·서울역", cat: "카페", name: "서울리스타", addr: "서울 중구 퇴계로 19 호텔마누 1~2층", comment: "", url: "https://naver.me/FafyiFr1" },
-  { id: "seoulstation-3", region: "중구·용산구", area: "서울역", cat: "일식", name: "유즈라멘 서울역본점", addr: "서울 중구 만리재로 217", comment: "", url: "https://naver.me/Fmf6NdNj" },
-  { id: "seoulstation-4", region: "중구·용산구", area: "서울역", cat: "샌드위치", name: "위트앤미트 서울역점", addr: "서울 중구 세종대로 14 그랜드센트럴 로비층 106호", comment: "", url: "https://naver.me/55rmLPJQ" },
-  { id: "seoulstation-5", region: "중구·용산구", area: "청파·숙대", cat: "한식", name: "다옴국수집", addr: "서울 용산구 청파로 359-4", comment: "", url: "https://naver.me/56R6UCk4" },
-  { id: "seoulstation-6", region: "중구·용산구", area: "숙대입구", cat: "일식", name: "정", addr: "서울 용산구 청파로47나길 4 2층", comment: "", url: "https://naver.me/5z52LRP8" },
-  { id: "seoulstation-7", region: "중구·용산구", area: "숙대·남영", cat: "만두", name: "구복만두", addr: "서울 용산구 두텁바위로 7", comment: "", url: "https://naver.me/5l7kuoI1" },
-
-  // 서울 강동구
-  { id: "gangdong-1", region: "강동구", area: "천호·암사", cat: "칼국수", name: "봉평옹심이메밀칼국수", addr: "서울 강동구 올림픽로72길 25", comment: "어르신들 맛집. 나어릴적부터 할머니가 다니시던곳. 나이먹고 먹으니 오래된 이유를 알게되는곳", url: "https://naver.me/xBwJJxF3" },
-  { id: "gangdong-2", region: "강동구", area: "강동·천호", cat: "화덕피자", name: "델리치오자", addr: "서울 강동구 천호대로 1106", comment: "여기서 먹은 화덕피자가 살면서 제일 맛있었다. 서울 한복판에서 이탈리아 내음 풍기는 가게. 마르게리따 작은거 하나에 13000원. 가격도 착하다.", url: "https://naver.me/Fw7iH5hF" },
-
-  // 서울 성동구
-  { id: "seongdong-1", region: "성동구", area: "성수", cat: "카레", name: "스아게 성수점", addr: "서울 성동구 왕십리로4길 28-2 2층", comment: "", url: "https://naver.me/Gsj2qa0s" },
-  { id: "seongdong-2", region: "성동구", area: "성수", cat: "일식", name: "코리야 본점", addr: "서울 성동구 왕십리로4길 10-20 B1층", comment: "", url: "https://naver.me/x5mGkFwc" },
-
-  // 일본 후쿠오카
-  { id: "fukuoka-1", region: "후쿠오카", area: "주오구", cat: "프렌치", name: "Chez Rémy", addr: "4 Chome-9 Watanabedori, Chuo Ward, Fukuoka", comment: "", url: "https://maps.app.goo.gl/qLHJP8hsdvx5521Y8", mapLabel: "구글지도" }
-];
-
-const REGIONS = [
-  { key: "전체", label: "전체" },
-  { key: "송파구", label: "📍 서울 송파" },
-  { key: "중구·용산구", label: "📍 중구·용산" },
-  { key: "강동구", label: "📍 서울 강동" },
-  { key: "성동구", label: "📍 서울 성수" },
-  { key: "후쿠오카", label: "✈️ 후쿠오카" }
-];
-
 let activeRegion = sessionStorage.getItem("region") || "전체";
 let onlyFav = sessionStorage.getItem("onlyFav") === "1";
 let query = "";
 
-function isFav(id) {
-  return localStorage.getItem("fav:" + id) === "1";
-}
-function toggleFav(id) {
-  if (isFav(id)) localStorage.removeItem("fav:" + id);
-  else localStorage.setItem("fav:" + id, "1");
-  render();
-}
+function isFav(id) { return localStorage.getItem("fav:" + id) === "1"; }
 
-function renderPills() {
-  const row = document.getElementById("region-pills");
-  row.innerHTML = "";
-  REGIONS.forEach(r => {
-    const count = r.key === "전체" ? PLACES.length : PLACES.filter(p => p.region === r.key).length;
-    const btn = document.createElement("button");
-    btn.className = "pill" + (activeRegion === r.key ? " active" : "");
-    btn.innerHTML = `${r.label} <span class="cnt">${count}</span>`;
-    btn.onclick = () => {
-      activeRegion = r.key;
-      sessionStorage.setItem("region", activeRegion);
-      render();
-    };
-    row.appendChild(btn);
+function updateView() {
+  const cards = Array.from(document.querySelectorAll(".card"));
+  let favTotal = 0;
+  cards.forEach(card => {
+    const fav = isFav(card.dataset.id);
+    if (fav) favTotal++;
+    card.classList.toggle("is-fav", fav);
+    const btn = card.querySelector(".btn-heart-top");
+    btn.textContent = fav ? "❤️" : "🤍";
+    btn.setAttribute("aria-label", fav ? "찜 해제" : "찜하기");
   });
 
-  const favBtn = document.getElementById("btn-only-fav");
-  favBtn.classList.toggle("active", onlyFav);
-  document.getElementById("fav-cnt").textContent = PLACES.filter(p => isFav(p.id)).length;
-}
+  document.getElementById("stat-fav").textContent = `❤️ 찜한 곳 ${favTotal}곳`;
+  document.getElementById("fav-cnt").textContent = favTotal;
+  document.getElementById("btn-only-fav").classList.toggle("active", onlyFav);
 
-function renderStats() {
-  const favCount = PLACES.filter(p => isFav(p.id)).length;
-  document.getElementById("stat-fav").textContent = `❤️ 찜한 곳 ${favCount}곳`;
-}
-
-function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-function render() {
-  renderPills();
-  renderStats();
+  document.querySelectorAll("#region-pills .pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.r === activeRegion);
+  });
 
   const q = query.trim().toLowerCase();
-  const filtered = PLACES.filter(p => {
-    if (activeRegion !== "전체" && p.region !== activeRegion) return false;
-    if (onlyFav && !isFav(p.id)) return false;
-    if (q) {
-      const hay = `${p.name} ${p.area} ${p.region} ${p.cat} ${p.addr} ${p.comment}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
+  let visibleTotal = 0;
+
+  document.querySelectorAll(".region-section").forEach(sec => {
+    const r = sec.dataset.region;
+    let secVisible = 0;
+    sec.querySelectorAll(".card").forEach(card => {
+      const fav = isFav(card.dataset.id);
+      let show = true;
+      if (activeRegion !== "전체" && r !== activeRegion) show = false;
+      if (onlyFav && !fav) show = false;
+      if (q && !card.dataset.search.includes(q)) show = false;
+      card.hidden = !show;
+      if (show) { secVisible++; visibleTotal++; }
+    });
+    sec.hidden = secVisible === 0;
+    const cntEl = sec.querySelector(`[data-region-count="${r}"]`);
+    if (cntEl) cntEl.textContent = `${secVisible}곳`;
   });
 
-  const main = document.getElementById("content");
-  if (!filtered.length) {
-    const emptyMsg = onlyFav
+  const emptyEl = document.getElementById("empty-state");
+  emptyEl.hidden = visibleTotal > 0;
+  if (visibleTotal === 0) {
+    emptyEl.textContent = onlyFav
       ? "아직 찜한 맛집이 없어요. 마음에 드는 곳의 🤍 하트를 눌러보세요!"
       : "조건에 맞는 맛집이 없어요 🍽️";
-    main.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
-    return;
   }
-
-  const groups = [];
-  const order = ["송파구", "중구·용산구", "강동구", "성동구", "후쿠오카"];
-  order.forEach(reg => {
-    const items = filtered.filter(p => p.region === reg);
-    if (items.length) groups.push({ reg, items });
-  });
-
-  main.innerHTML = groups.map(g => {
-    const meta = REGIONS.find(r => r.key === g.reg);
-    const title = meta ? meta.label : g.reg;
-    const cardsHtml = g.items.map(p => {
-      const fav = isFav(p.id);
-      const commentHtml = p.comment
-        ? `<div class="comment-box"><span class="comment-label">💬 박춘만 코멘트</span>${escapeHtml(p.comment)}</div>`
-        : "";
-      return `
-        <article class="card ${fav ? "is-fav" : ""}">
-          <div class="card-top">
-            <div style="min-width:0;">
-              <div class="card-badges">
-                <span class="tag cat">${escapeHtml(p.cat)}</span>
-                <span class="tag area">${escapeHtml(p.area)}</span>
-              </div>
-              <h3 class="card-title">${escapeHtml(p.name)}</h3>
-              <p class="card-addr">${escapeHtml(p.addr)}</p>
-            </div>
-            <button class="btn-heart-top" data-id="${p.id}" aria-label="${fav ? "찜 해제" : "찜하기"}">${fav ? "❤️" : "🤍"}</button>
-          </div>
-          ${commentHtml}
-          <div class="card-actions">
-            <a class="btn-map" href="${p.url}" target="_blank" rel="noopener">${p.mapLabel || "네이버지도"} ↗</a>
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    return `
-      <section class="region-section">
-        <div class="region-header">
-          <h2 class="region-title">${title}</h2>
-          <span class="region-count">${g.items.length}곳</span>
-        </div>
-        <div class="cards-grid">${cardsHtml}</div>
-      </section>
-    `;
-  }).join("");
-
-  main.querySelectorAll(".btn-heart-top").forEach(btn => {
-    btn.onclick = () => toggleFav(btn.dataset.id);
-  });
 }
+
+document.querySelectorAll(".btn-heart-top").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const id = btn.dataset.id;
+    if (isFav(id)) localStorage.removeItem("fav:" + id);
+    else localStorage.setItem("fav:" + id, "1");
+    updateView();
+  });
+});
+
+document.querySelectorAll("#region-pills .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeRegion = btn.dataset.r;
+    sessionStorage.setItem("region", activeRegion);
+    updateView();
+  });
+});
+
+document.getElementById("btn-only-fav").addEventListener("click", () => {
+  onlyFav = !onlyFav;
+  sessionStorage.setItem("onlyFav", onlyFav ? "1" : "0");
+  updateView();
+});
 
 document.getElementById("search").addEventListener("input", e => {
   query = e.target.value;
-  render();
+  updateView();
 });
-document.getElementById("btn-only-fav").onclick = () => {
-  onlyFav = !onlyFav;
-  sessionStorage.setItem("onlyFav", onlyFav ? "1" : "0");
-  render();
-};
 
-render();
+updateView();
 </script>
 </body>
 </html>
